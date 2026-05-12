@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAX PEÇAS GO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111827;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .logo h1 {
+      color: #2563eb;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111827;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    .hero {
+      padding: 180px 0 100px;
+      background: #f9fafb;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 60px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #2563eb;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-size: 72px;
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 32px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      color: #4b5563;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 18px 34px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      border: 2px solid #2563eb;
+      color: #2563eb;
+    }
+
+    .btn-outline:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    .hero img,
+    .about img {
+      width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 56px;
+      font-weight: 900;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 22px;
+      color: #4b5563;
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-content h3 {
+      font-size: 52px;
+      font-weight: 900;
+      margin-bottom: 30px;
+    }
+
+    .about-content p {
+      font-size: 20px;
+      line-height: 1.8;
+      color: #4b5563;
+      margin-bottom: 30px;
+    }
+
+    .feature {
+      border-left: 4px solid #2563eb;
+      padding-left: 20px;
+      margin-bottom: 28px;
+    }
+
+    .feature h4 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 70px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 24px;
+    }
+
+    .card h4 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .card p {
+      color: #4b5563;
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 70px;
+      margin-bottom: 50px;
+    }
+
+    .contact-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .contact-card h4 {
+      font-size: 30px;
+      margin: 20px 0;
+    }
+
+    .contact-card p {
+      color: #2563eb;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .email-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 20px 40px;
+      border-radius: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .email-btn:hover {
+      background: #1d4ed8;
+    }
+
+    footer {
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 40px 20px;
+      color: #6b7280;
+      font-size: 18px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero h2,
+      .section-title,
+      .about-content h3 {
+        font-size: 42px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <div class="logo-box">M</div>
+        <h1>MAX PEÇAS GO</h1>
+      </div>
+
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <span class="badge">Atacado e Varejo em Goiânia</span>
+
+        <h2>
+          Peças e<br>
+          acessórios<br>
+          para celulares
+        </h2>
+
+        <p>
+          Desde 2018, a Max Peças GO oferece peças originais,
+          acessórios premium e atendimento especializado.
+        </p>
+
+        <div class="buttons">
+          <a href="https://wa.me/5562981925665" class="btn btn-primary">Falar no WhatsApp</a>
+          <a href="#sobre" class="btn btn-outline">Saiba Mais</a>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container about-grid">
+      <div>
+        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="about-content">
+        <h3>Sobre a Max Peças GO</h3>
+
+        <p>
+          Somos referência em peças e acessórios para celulares em Goiânia.
+          Trabalhamos com produtos de qualidade, ótimo atendimento e preços competitivos.
+        </p>
+
+        <div class="feature">
+          <h4>Qualidade Garantida</h4>
+          <p>Produtos selecionados com alto padrão de qualidade.</p>
+        </div>
+
+        <div class="feature">
+          <h4>Amplo Catálogo</h4>
+          <p>Peças para diversos modelos de celulares.</p>
+        </div>
+
+        <div class="feature">
+          <h4>Atendimento Especializado</h4>
+          <p>Suporte rápido e atendimento personalizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" style="background:#f9fafb;">
+    <div class="container">
+      <h3 class="section-title">Nossos Produtos e Serviços</h3>
+
+      <p class="section-subtitle">
+        Trabalhamos com uma linha completa de peças e acessórios para celulares.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h4>Peças Originais</h4>
+          <p>Telas, baterias, câmeras e componentes internos.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔌</div>
+          <h4>Acessórios Premium</h4>
+          <p>Capas, películas, carregadores e acessórios em geral.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h4>Consultoria</h4>
+          <p>Orientação especializada para escolher a peça ideal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container" style="text-align:center;">
+      <h3 class="section-title">Entre em Contato</h3>
+
+      <p class="section-subtitle">
+        Estamos prontos para atender você.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div style="font-size:50px;">📞</div>
+          <h4>Telefone</h4>
+          <p>(62) 4102-5836</p>
+        </div>
+
+        <div class="contact-card">
+          <div style="font-size:50px;">💬</div>
+          <h4>WhatsApp</h4>
+          <p>(62) 98192-5665</p>
+        </div>
+
+        <div class="contact-card">
+          <div style="font-size:50px;">📍</div>
+          <h4>Endereço</h4>
+          <p style="font-size:20px;">
+            Goiânia - GO<br>
+            Brasil
+          </p>
+        </div>
+      </div>
+
+      <a href="mailto:contato@maxpecasgo.com.br" class="email-btn">
+        contato@maxpecasgo.com.br
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 MAX PEÇAS GO. Todos os direitos reservados.</p>
+    <p style="margin-top:10px;">Peças e acessórios para celulares | Goiânia - GO</p>
+  </footer>
+
+  <a href="https://wa.me/5562981925665" class="whatsapp">
+    💬
+  </a>
+
+</body>
+</html>
